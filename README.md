@@ -3,6 +3,26 @@
 > Uma ferramenta web onde colegas de equipe deixam **reconhecimentos positivos anônimos** uns para os outros, exibidos em um mural acolhedor. Construído para praticar um stack **full-stack enxuto** (React + Express + SQLite) com clima positivo.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Node](https://img.shields.io/badge/Node-%E2%89%A522.5-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+---
+
+## 📑 Índice
+
+- [Funcionalidades](#-funcionalidades)
+- [Arquitetura](#%EF%B8%8F-arquitetura)
+- [Modelo de dados](#%EF%B8%8F-modelo-de-dados)
+- [Documentação da API](#-documentação-da-api)
+- [Como rodar localmente](#-como-rodar-localmente)
+- [Tecnologias usadas](#-tecnologias-usadas)
+- [Privacidade e anonimato](#-privacidade-e-anonimato)
+- [Deploy](#%EF%B8%8F-deploy)
+- [Como contribuir](#-como-contribuir)
+- [Roadmap](#-roadmap)
+- [Licença](#-licença)
 
 ---
 
@@ -14,7 +34,8 @@
 
 ## ✨ Funcionalidades
 
-- 📝 Formulário com **destinatário**, **mensagem** e **seletor de emoji** opcional.
+- 📝 Formulário com **destinatário**, **mensagem** e **seletor de reação** opcional.
+- 🎉 **8 reações** (gratidão, brilhou, mandou bem, aplausos, foguete, ideia, troféu, arrasou) renderizadas como ícones vetoriais.
 - 🕵️ **Sem campo de autor** — anônimo por design, reforçado visualmente.
 - ⚡ Ao enviar, o elogio é salvo via `POST` e o mural atualiza **sem recarregar**.
 - 🧱 Mural em **cards** estilo post-it, do mais recente para o mais antigo.
@@ -50,10 +71,12 @@ Tabela `elogios`:
 | `id`        | INTEGER PK AUTOINCREMENT  | Identificador                              |
 | `para`      | TEXT (obrigatório)        | Nome/apelido de quem recebe o elogio       |
 | `mensagem`  | TEXT (obrigatório)        | Texto do reconhecimento (≤ 280 caracteres) |
-| `emoji`     | TEXT (opcional)           | Emoji/reação                               |
+| `emoji`     | TEXT (opcional)           | **Chave da reação** escolhida (ex: `heart`, `star`) |
 | `criado_em` | DATETIME (default: agora) | Timestamp de criação                       |
 
 > O autor **não** é armazenado — os elogios são anônimos por design.
+
+> O campo `emoji` guarda a **chave** da reação (não um caractere emoji). As chaves válidas são: `heart`, `star`, `thumb`, `clap`, `rocket`, `bulb`, `trophy`, `fire`. O front resolve cada chave para o ícone correspondente (ver [`src/reacoes.jsx`](./src/reacoes.jsx)). Se nenhuma reação for enviada, o padrão é `heart`.
 
 ---
 
@@ -73,7 +96,7 @@ Lista todos os elogios, mais recentes primeiro.
     "id": 2,
     "para": "Ana",
     "mensagem": "Obrigado pela ajuda no deploy!",
-    "emoji": "🙌",
+    "emoji": "clap",
     "criado_em": "2026-06-14 12:30:00"
   }
 ]
@@ -89,9 +112,11 @@ Cria um elogio anônimo.
 {
   "para": "Ana",
   "mensagem": "Obrigado pela ajuda no deploy!",
-  "emoji": "🙌"
+  "emoji": "clap"
 }
 ```
+
+> `emoji` é opcional e aceita uma das chaves de reação: `heart`, `star`, `thumb`, `clap`, `rocket`, `bulb`, `trophy`, `fire`.
 
 **Respostas:**
 
@@ -159,15 +184,29 @@ Este projeto leva o anonimato a sério:
 
 ---
 
-## 💡 Extensões opcionais (pós-MVP)
+## 🤝 Como contribuir
 
-- Reações nos elogios (👍, ❤️) com contagem.
-- Filtro/busca por destinatário.
-- Salas/equipes separadas por código de acesso.
-- Moderação: fila de aprovação antes de publicar.
-- Migrar SQLite → Postgres para produção.
-- Modo escuro.
-- Exportar mural como imagem.
+Contribuições são muito bem-vindas! Este projeto foi pensado para ser acolhedor a quem está começando no open source.
+
+- Leia o guia de contribuição em [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+- Procure issues marcadas como **`good first issue`** para um bom ponto de partida.
+- Dúvidas, ideias ou bugs? Abra uma [issue](../../issues).
+
+---
+
+## 🗺️ Roadmap
+
+Ideias abertas para evolução — ótimas como primeiras contribuições:
+
+- [ ] Reações dos visitantes nos elogios (👍, ❤️) com **contagem** (hoje a reação é escolhida só por quem envia).
+- [ ] Filtro/busca por destinatário.
+- [ ] Salas/equipes separadas por código de acesso.
+- [ ] Moderação: fila de aprovação antes de publicar.
+- [ ] Migrar SQLite → Postgres para produção.
+- [ ] Modo escuro.
+- [ ] Exportar mural como imagem.
+- [ ] Testes automatizados da API e dos componentes.
+- [ ] Rate limiting por sessão para evitar spam.
 
 ---
 
