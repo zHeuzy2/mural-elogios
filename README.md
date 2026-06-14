@@ -4,8 +4,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-🔗 **Demo ao vivo:** _adicione aqui o link após o deploy_
-
 ---
 
 ## 📸 Screenshot
