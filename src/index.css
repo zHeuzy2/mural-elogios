@@ -1,0 +1,436 @@
+:root {
+  --tinta: #2f2a24;
+  --tinta-suave: #6f655a;
+  --papel: #fbf7ef;
+  --cortica: #c9a66b;
+  --cortica-escura: #b08f57;
+  --acento: #c8553d;
+  --acento-escuro: #ab432f;
+  --borda: #e7ddcb;
+  --erro: #b23b2e;
+  --raio: 4px;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--tinta);
+  min-height: 100vh;
+  /* Textura sutil de cortiça/papel kraft com pontilhado, sem gradiente "genérico" */
+  background-color: #d8b886;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(120, 85, 40, 0.18) 1px, transparent 1.4px),
+    radial-gradient(circle at 50% 50%, rgba(160, 120, 60, 0.12) 1px, transparent 1.4px);
+  background-size: 9px 9px, 13px 13px;
+  background-position: 0 0, 4px 4px;
+}
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+/* ----- Cabeçalho: etiqueta presa no mural ----- */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--papel);
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--raio);
+  box-shadow: 0 10px 22px rgba(80, 55, 20, 0.22);
+  position: relative;
+  transform: rotate(-0.6deg);
+  margin-bottom: 2.5rem;
+  border-left: 6px solid var(--acento);
+}
+
+.cabecalho__selo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-size: 1.2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cabecalho__titulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.cabecalho__subtitulo {
+  margin: 0.2rem 0 0;
+  font-size: 0.98rem;
+  color: var(--tinta-suave);
+  max-width: 46ch;
+}
+
+/* ----- Layout ----- */
+.conteudo {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 2.2rem;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Formulário: bloco de papel preso ----- */
+.formulario {
+  background: var(--papel);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  box-shadow: 0 10px 24px rgba(80, 55, 20, 0.22);
+  position: sticky;
+  top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transform: rotate(0.5deg);
+}
+
+@media (max-width: 780px) {
+  .formulario {
+    position: static;
+    transform: none;
+  }
+}
+
+.formulario__anonimo-aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  background: #f3ece0;
+  border-radius: var(--raio);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tinta-suave);
+}
+
+.formulario__campo input,
+.formulario__campo textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--tinta);
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: #fffdf9;
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.formulario__campo input:focus,
+.formulario__campo textarea:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(200, 85, 61, 0.16);
+}
+
+.formulario__contador {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--tinta-suave);
+}
+
+.formulario__contador--alerta {
+  color: var(--erro);
+}
+
+.formulario__reacoes {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.formulario__reacoes legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tinta-suave);
+  padding: 0;
+  margin-bottom: 0.55rem;
+}
+
+.formulario__reacoes-lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.formulario__reacao {
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  height: 2.7rem;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  background: #fffdf9;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+.formulario__reacao:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #f3ece0;
+}
+
+.formulario__reacao--ativo {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.formulario__erro {
+  margin: 0;
+  color: var(--erro);
+  font-size: 0.9rem;
+  background: #fbeae7;
+  border-left: 3px solid var(--erro);
+  border-radius: var(--raio);
+  padding: 0.6rem 0.8rem;
+}
+
+.formulario__enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--acento);
+  border: none;
+  border-radius: var(--raio);
+  padding: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.formulario__enviar:hover:not(:disabled) {
+  background: var(--acento-escuro);
+}
+
+.formulario__enviar:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.formulario__enviar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ----- Mural: layout em colunas (masonry) tipo quadro de avisos ----- */
+.mural__grade {
+  columns: 3 220px;
+  column-gap: 1.3rem;
+}
+
+.nota {
+  break-inside: avoid;
+  margin-bottom: 1.6rem;
+  position: relative;
+  background: var(--papel);
+  padding: 1.6rem 1.2rem 1.1rem;
+  border-radius: var(--raio);
+  box-shadow: 0 8px 18px rgba(80, 55, 20, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nota:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 14px 28px rgba(80, 55, 20, 0.28);
+  z-index: 2;
+}
+
+/* Pino no topo da nota */
+.nota__pino {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #ff8a72, var(--acento) 60%, var(--acento-escuro));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Tons de papel */
+.nota--manteiga { background: #fdf6d8; }
+.nota--pessego { background: #fde3d4; }
+.nota--menta { background: #dff1e1; }
+.nota--ceu { background: #dceaf4; }
+.nota--lavanda { background: #e9e2f5; }
+
+.nota--nova {
+  animation: surgir 0.45s ease-out;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: rotate(var(--giro, 0deg)) translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--giro, 0deg)) translateY(0) scale(1);
+  }
+}
+
+.nota__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nota__reacao {
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+}
+
+.nota__para {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+
+.nota__para strong {
+  color: var(--tinta);
+}
+
+.nota__mensagem {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nota__rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.nota__anonimo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ----- Estados (carregando / erro / vazio) ----- */
+.mural__estado {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  color: var(--tinta);
+  background: rgba(251, 247, 239, 0.85);
+  border-radius: var(--raio);
+  box-shadow: 0 8px 18px rgba(80, 55, 20, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+}
+
+.mural__estado p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mural__estado--erro {
+  color: var(--erro);
+}
+
+.mural__vazio-icone {
+  font-size: 2.4rem;
+  color: #5a8f5e;
+}
+
+.mural__vazio-dica {
+  font-size: 0.9rem !important;
+  color: var(--tinta-suave);
+}
+
+.mural__spinner {
+  font-size: 1.8rem;
+  color: var(--acento);
+  animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ----- Rodapé ----- */
+.rodape-app {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 0.82rem;
+  color: #5a4326;
+}
+
+.rodape-app p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
